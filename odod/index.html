@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Таблица 5х6 с числами</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      width: max-content;
+    }
+    td {
+      border: 1px solid #000;
+      padding: 8px;
+      text-align: center;
+      width: 40px;
+      height: 30px;
+    }
+    .orange {
+      background-color: rgb(77, 231, 136);
+    }
+  </style>
+</head>
+<body>
+
+<button onclick="addNumber()">Добавить число</button>
+
+<table id="numTable"></table>
+
+<script>
+  const numbers = Array.from({ length: 30 }, () => Math.floor(Math.random() * 100));
+
+  const table = document.getElementById('numTable');
+
+  function renderTable() {
+    table.innerHTML = ''; 
+    let index = 0;
+    for (let i = 0; i < 5; i++) {
+      const row = document.createElement('tr');
+      for (let j = 0; j < 6; j++) {
+        const cell = document.createElement('td');
+        if (index < numbers.length) {
+          const val = numbers[index];
+          cell.textContent = val;
+          if (val >= 50) {
+            cell.classList.add('orange');
+          }
+          index++;
+        }
+        row.appendChild(cell);
+      }
+      table.appendChild(row);
+    }
+  }
+
+  renderTable();
+
+</script>
+
+</body>
+</html>
